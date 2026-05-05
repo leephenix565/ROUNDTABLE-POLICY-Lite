@@ -1,0 +1,82 @@
+seed: 42
+model:
+  provider: deepseek
+  model_name: deepseek-v4-flash
+  base_url_env: DEEPSEEK_BASE_URL
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.0
+  top_p: 1.0
+  thinking:
+    type: disabled
+  role_max_tokens: 768
+  aggregator_max_tokens: 1024
+  timeout_seconds: 60
+  max_retries: 3
+  mock_mode: false
+  pricing_per_million_tokens:
+    input_cache_hit: 0.0028
+    input_cache_miss: 0.14
+    output: 0.28
+
+reliability:
+  bootstrap_samples: 1000
+  confidence_level: 0.95
+  lambda_uncertainty: 1.0
+
+execution:
+  max_workers: 16
+
+sampling:
+  finqa:
+    calibration_n: 500
+    test_n: 500
+  tatqa:
+    calibration_n: 500
+    test_n: 500
+  fpb:
+    calibration_n: 1000
+    test_n: 1000
+  fiqa:
+    use_train_valid_for_calibration: true
+    use_test_for_test: true
+  financebench:
+    heldout_n: 150
+
+methods:
+  - single_best_role
+  - unweighted_aggregator
+  - self_confidence_weighted
+  - roundtable_lite
+
+role_selection:
+  financial_numeric_qa:
+    - fundamental_analyst
+    - news_evidence_analyst
+    - numeric_checker
+    - risk_analyst
+  table_text_qa:
+    - fundamental_analyst
+    - news_evidence_analyst
+    - numeric_checker
+    - risk_analyst
+  open_book_filing_qa:
+    - fundamental_analyst
+    - news_evidence_analyst
+    - numeric_checker
+    - risk_analyst
+  sentiment_cls:
+    - sentiment_analyst
+    - news_evidence_analyst
+    - risk_analyst
+  aspect_sentiment_cls:
+    - sentiment_analyst
+    - news_evidence_analyst
+    - risk_analyst
+
+paths:
+  samples_dir: artifacts/standard/samples
+  cache_dir: artifacts/standard/cache
+  role_outputs_dir: artifacts/standard/role_outputs
+  reliability_dir: artifacts/standard/reliability
+  predictions_dir: artifacts/standard/predictions
+  reports_dir: artifacts/standard/reports
